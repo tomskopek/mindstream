@@ -1,0 +1,26 @@
+{
+  "categories": {
+    "Psychology": [
+      { "name": "PsyPost", "url": "https://www.psypost.org/feed" },
+      { "name": "Science Daily - Brain", "url": "https://www.sciencedaily.com/rss/mind_brain.xml" },
+      { "name": "Science Daily - Psychology", "url": "https://www.sciencedaily.com/rss/mind_brain/psychology.xml" }
+    ],
+    "Neuroscience": [
+      { "name": "Neuroscience News", "url": "https://neurosciencenews.com/feed/" },
+      { "name": "Science Daily - Neuroscience", "url": "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml" },
+      { "name": "Nature Neuroscience", "url": "https://www.nature.com/neuro.rss" },
+      { "name": "Brain Post", "url": "https://www.brainpost.co/feed" }
+    ],
+    "Psychedelics": [
+      { "name": "MAPS", "url": "https://maps.org/feed/" },
+      { "name": "Psychedelic Science Review", "url": "https://psychedelicreview.com/feed/" },
+      { "name": "Chacruna", "url": "https://chacruna.net/feed/" },
+      { "name": "Lucid News", "url": "https://www.lucid.news/feed/" },
+      { "name": "Psychedelic Alpha", "url": "https://psychedelicalpha.com/feed" }
+    ],
+    "Psychiatry": [
+      { "name": "Science Daily - Mental Health", "url": "https://www.sciencedaily.com/rss/mind_brain/mental_health.xml" },
+      { "name": "Mad In America", "url": "https://www.madinamerica.com/feed/" }
+    ]
+  }
+}
