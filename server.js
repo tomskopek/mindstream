@@ -1,110 +1,115 @@
 const express = require('express');
-const Parser = require('rss-parser');
-const fs = require('fs');
 const path = require('path');
+const db = require('./db');
+const { generateDigest } = require('./digest');
 
 const app = express();
-const parser = new Parser({
-  timeout: 10000,
-  headers: { 'User-Agent': 'Mindstream/1.0 (News Aggregator)' },
-});
-
 const PORT = process.env.PORT || 3900;
-const CACHE_TTL = 15 * 60 * 1000; // 15 min
 
-// Load feed config
-const feedConfig = JSON.parse(fs.readFileSync(path.join(__dirname, 'feeds.json'), 'utf-8'));
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 
-// Cache
-let cache = { articles: [], lastFetch: 0, byCategory: {} };
+// --- API ---
 
-async function fetchFeed(source) {
+// Get digest for a specific date (defaults to latest)
+app.get('/api/digest', (req, res) => {
   try {
-    const feed = await parser.parseURL(source.url);
-    return (feed.items || []).slice(0, 15).map(item => ({
-      title: item.title || '',
-      link: item.link || '',
-      pubDate: item.pubDate || item.isoDate || '',
-      source: source.name,
-      snippet: stripHtml(item.contentSnippet || item.content || item.summary || '').slice(0, 280),
-      category: source._category,
-    }));
-  } catch (e) {
-    console.error(`Failed to fetch ${source.name}: ${e.message}`);
-    return [];
-  }
-}
-
-function stripHtml(str) {
-  return str.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
-}
-
-async function fetchAll() {
-  if (Date.now() - cache.lastFetch < CACHE_TTL && cache.articles.length > 0) {
-    return cache;
-  }
-
-  console.log('Fetching feeds...');
-  const allSources = [];
-  for (const [cat, sources] of Object.entries(feedConfig.categories)) {
-    for (const s of sources) {
-      allSources.push({ ...s, _category: cat });
+    let date = req.query.date;
+    if (!date) {
+      const latest = db.prepare('SELECT date FROM digests ORDER BY date DESC LIMIT 1').get();
+      date = latest?.date;
     }
-  }
+    if (!date) return res.json({ articles: [], date: null, categories: [] });
 
-  // Fetch in parallel batches of 6
-  const articles = [];
-  for (let i = 0; i < allSources.length; i += 6) {
-    const batch = allSources.slice(i, i + 6);
-    const results = await Promise.allSettled(batch.map(fetchFeed));
-    for (const r of results) {
-      if (r.status === 'fulfilled') articles.push(...r.value);
-    }
-  }
+    const digest = db.prepare('SELECT * FROM digests WHERE date = ?').get(date);
+    const articles = db.prepare(
+      'SELECT * FROM articles WHERE digest_date = ? ORDER BY category, type DESC, pub_date DESC'
+    ).all(date);
 
-  // Sort by date, deduplicate by title similarity
-  articles.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+    // Get available digest dates for navigation
+    const dates = db.prepare('SELECT date FROM digests ORDER BY date DESC LIMIT 30').all().map(r => r.date);
 
-  const seen = new Set();
-  const deduped = articles.filter(a => {
-    const key = a.title.toLowerCase().slice(0, 60);
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+    // Get user prefs
+    const prefs = db.prepare('SELECT fields FROM user_prefs WHERE id = 1').get();
+    const fields = JSON.parse(prefs.fields);
 
-  // Group by category
-  const byCategory = {};
-  for (const cat of Object.keys(feedConfig.categories)) {
-    byCategory[cat] = deduped.filter(a => a.category === cat).slice(0, 25);
-  }
-
-  cache = { articles: deduped.slice(0, 100), lastFetch: Date.now(), byCategory };
-  console.log(`Fetched ${deduped.length} articles`);
-  return cache;
-}
-
-// API
-app.get('/api/articles', async (req, res) => {
-  try {
-    const data = await fetchAll();
-    const cat = req.query.category;
-    if (cat && data.byCategory[cat]) {
-      res.json({ articles: data.byCategory[cat], categories: Object.keys(feedConfig.categories) });
-    } else {
-      res.json({ articles: data.articles, categories: Object.keys(feedConfig.categories) });
-    }
+    res.json({ articles, date, dates, fields, digest });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
 });
 
-// Serve frontend
-app.use(express.static(path.join(__dirname, 'public')));
+// List all available digests
+app.get('/api/digests', (req, res) => {
+  try {
+    const digests = db.prepare('SELECT * FROM digests ORDER BY date DESC LIMIT 60').all();
+    res.json({ digests });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
 
-// Pre-fetch on startup
-fetchAll().catch(console.error);
+// Trigger digest generation
+app.post('/api/digest/generate', async (req, res) => {
+  try {
+    const result = await generateDigest();
+    res.json({ ok: true, ...result });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// User preferences
+app.get('/api/prefs', (req, res) => {
+  const prefs = db.prepare('SELECT * FROM user_prefs WHERE id = 1').get();
+  res.json({ fields: JSON.parse(prefs.fields) });
+});
+
+app.put('/api/prefs', (req, res) => {
+  const { fields } = req.body;
+  if (!Array.isArray(fields)) return res.status(400).json({ error: 'fields must be array' });
+  db.prepare('UPDATE user_prefs SET fields = ?, updated_at = datetime(\'now\') WHERE id = 1')
+    .run(JSON.stringify(fields));
+  res.json({ ok: true, fields });
+});
+
+// All available categories
+app.get('/api/categories', (req, res) => {
+  const feedConfig = JSON.parse(require('fs').readFileSync(path.join(__dirname, 'feeds.json'), 'utf-8'));
+  res.json({ categories: Object.keys(feedConfig.categories) });
+});
+
+// Serve frontend for all non-API routes
+app.get('/{*splat}', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// Generate first digest on startup if none exists
+(async () => {
+  const latest = db.prepare('SELECT date FROM digests ORDER BY date DESC LIMIT 1').get();
+  const today = new Date().toISOString().split('T')[0];
+  if (!latest || latest.date !== today) {
+    console.log('No digest for today, generating...');
+    await generateDigest().catch(console.error);
+  }
+})();
+
+// Auto-generate digest daily at 6 AM UTC
+function scheduleDailyDigest() {
+  const now = new Date();
+  const next6am = new Date(now);
+  next6am.setUTCHours(6, 0, 0, 0);
+  if (now >= next6am) next6am.setUTCDate(next6am.getUTCDate() + 1);
+  const msUntil = next6am - now;
+  console.log(`Next digest in ${Math.round(msUntil / 60000)} minutes`);
+  setTimeout(async () => {
+    await generateDigest().catch(console.error);
+    // Then repeat every 24h
+    setInterval(() => generateDigest().catch(console.error), 24 * 60 * 60 * 1000);
+  }, msUntil);
+}
+scheduleDailyDigest();
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Mindstream running on http://localhost:${PORT}`);
+  console.log(`Mindstream v2 running on http://localhost:${PORT}`);
 });

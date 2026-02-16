@@ -3,23 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mindstream — Psych · Neuro · Psychedelics</title>
+  <title>Mindstream — Daily Research Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap');
 
     :root {
-      --bg: #fafaf8;
+      --bg: #faf9f7;
       --surface: #ffffff;
       --text: #1a1a1a;
-      --text-secondary: #6b6b6b;
-      --text-tertiary: #999;
-      --border: #e8e8e4;
+      --text-2: #555;
+      --text-3: #999;
+      --border: #e8e6e2;
       --accent: #2d5a27;
       --accent-light: #e8f0e6;
-      --category-psych: #5b4fa0;
-      --category-neuro: #c45a2c;
-      --category-psychedelics: #2d7a6e;
-      --category-psychiatry: #8a6340;
+      --paper: #b8860b;
+      --paper-bg: #fdf8ec;
+      --cat-psych: #5b4fa0;
+      --cat-neuro: #c45a2c;
+      --cat-psychedelics: #2d7a6e;
+      --cat-psychiatry: #8a6340;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -29,157 +33,162 @@
       color: var(--text);
       font-family: 'Inter', -apple-system, sans-serif;
       font-size: 15px;
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ============ HEADER ============ */
+    /* HEADER */
     header {
-      border-bottom: 1px solid var(--border);
       background: var(--surface);
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      border-bottom: 2px solid var(--text);
     }
     .header-inner {
-      max-width: 1100px;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 24px 20px;
+    }
+    .logo {
+      font-family: 'Newsreader', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      display: block;
+    }
+    .logo span { color: var(--accent); }
+    .subtitle {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      color: var(--text-2);
+      font-size: 1.05rem;
+      margin-top: 4px;
+    }
+
+    /* DATE NAV */
+    .date-nav {
+      max-width: 780px;
       margin: 0 auto;
       padding: 16px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      border-bottom: 1px solid var(--border);
     }
-    .logo {
+    .date-nav h2 {
       font-family: 'Newsreader', serif;
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       font-weight: 600;
-      color: var(--text);
-      text-decoration: none;
     }
-    .logo span { color: var(--accent); }
-    .tagline {
-      font-size: 0.78rem;
-      color: var(--text-tertiary);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      font-weight: 500;
+    .date-nav-btns {
+      display: flex;
+      gap: 8px;
     }
-    .last-updated {
-      font-size: 0.75rem;
-      color: var(--text-tertiary);
+    .date-nav-btns button {
+      padding: 5px 14px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--text-2);
+      transition: all 0.15s;
     }
+    .date-nav-btns button:hover { border-color: var(--accent); color: var(--accent); }
+    .date-nav-btns button:disabled { opacity: 0.3; cursor: default; }
 
-    /* ============ FILTERS ============ */
-    .filters {
-      max-width: 1100px;
+    /* FIELD TOGGLES */
+    .field-bar {
+      max-width: 780px;
       margin: 0 auto;
       padding: 12px 24px;
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
+      align-items: center;
     }
-    .filter-btn {
-      padding: 6px 16px;
+    .field-bar label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-3);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-right: 4px;
+    }
+    .field-toggle {
+      padding: 4px 14px;
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 16px;
       background: transparent;
       font-family: 'Inter', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 500;
-      color: var(--text-secondary);
+      color: var(--text-2);
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.15s;
     }
-    .filter-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .filter-btn.active {
+    .field-toggle.active {
       background: var(--accent);
       border-color: var(--accent);
       color: white;
     }
 
-    /* ============ MAIN ============ */
+    /* MAIN */
     main {
-      max-width: 1100px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 24px;
+      padding: 8px 24px 60px;
     }
 
-    /* ============ LOADING ============ */
-    .loading {
-      text-align: center;
-      padding: 80px 20px;
-      color: var(--text-tertiary);
+    /* CATEGORY SECTION */
+    .category-section {
+      margin-top: 32px;
     }
-    .loading .spinner {
-      width: 32px;
-      height: 32px;
-      border: 3px solid var(--border);
-      border-top-color: var(--accent);
+    .category-header {
+      font-family: 'Newsreader', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .category-dot {
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin: 0 auto 16px;
+      display: inline-block;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .dot-Psychology { background: var(--cat-psych); }
+    .dot-Neuroscience { background: var(--cat-neuro); }
+    .dot-Psychedelics { background: var(--cat-psychedelics); }
+    .dot-Psychiatry { background: var(--cat-psychiatry); }
 
-    /* ============ ARTICLES ============ */
-    .articles {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
+    /* ARTICLE */
     .article {
-      background: var(--surface);
-      padding: 20px 24px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      transition: background 0.15s;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
     }
-    .article:hover {
-      background: #f8f8f6;
-    }
-    .article-meta {
-      min-width: 100px;
-      flex-shrink: 0;
-    }
-    .article-date {
-      font-size: 0.78rem;
-      color: var(--text-tertiary);
-      font-weight: 500;
-    }
-    .article-source {
-      font-size: 0.72rem;
-      color: var(--text-tertiary);
-      margin-top: 2px;
-    }
-    .article-category {
+    .article:last-child { border-bottom: none; }
+    .article-type {
       display: inline-block;
       font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      padding: 2px 8px;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
       border-radius: 3px;
-      margin-top: 6px;
+      margin-bottom: 6px;
     }
-    .cat-Psychology { background: #ede8f5; color: var(--category-psych); }
-    .cat-Neuroscience { background: #fce8de; color: var(--category-neuro); }
-    .cat-Psychedelics { background: #e0f0ed; color: var(--category-psychedelics); }
-    .cat-Psychiatry { background: #f0e8de; color: var(--category-psychiatry); }
-
-    .article-body { flex: 1; min-width: 0; }
+    .type-journal { background: var(--paper-bg); color: var(--paper); }
+    .type-preprint { background: #eef; color: #447; }
+    .type-news { background: #f0f0f0; color: #777; }
     .article-title {
       font-family: 'Newsreader', serif;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 600;
       line-height: 1.4;
       margin-bottom: 6px;
@@ -188,164 +197,251 @@
       color: var(--text);
       text-decoration: none;
     }
-    .article-title a:hover {
-      color: var(--accent);
-    }
+    .article-title a:hover { color: var(--accent); }
     .article-snippet {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      font-size: 0.92rem;
+      color: var(--text-2);
+      line-height: 1.65;
+      margin-bottom: 8px;
     }
+    .article-footer {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+    .article-footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .article-footer a:hover { text-decoration: underline; }
+    .article-source { font-weight: 500; }
 
-    /* ============ EMPTY STATE ============ */
-    .empty-state {
+    /* EMPTY / LOADING */
+    .loading, .empty {
       text-align: center;
-      padding: 60px 20px;
-      color: var(--text-tertiary);
+      padding: 80px 20px;
+      color: var(--text-3);
     }
+    .spinner {
+      width: 28px; height: 28px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ============ FOOTER ============ */
+    /* FOOTER */
     footer {
-      max-width: 1100px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 40px 24px;
+      padding: 32px 24px;
       text-align: center;
       font-size: 0.78rem;
-      color: var(--text-tertiary);
+      color: var(--text-3);
       border-top: 1px solid var(--border);
-      margin-top: 40px;
     }
 
-    /* ============ RESPONSIVE ============ */
-    @media (max-width: 640px) {
-      .article { flex-direction: column; gap: 8px; }
-      .article-meta { min-width: auto; display: flex; gap: 12px; align-items: center; }
-      .article-category { margin-top: 0; }
-      .header-inner { flex-direction: column; gap: 4px; text-align: center; }
+    @media (max-width: 600px) {
+      .header-inner { padding: 24px 16px 16px; }
+      .logo { font-size: 1.8rem; }
+      main, .date-nav, .field-bar { padding-left: 16px; padding-right: 16px; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="header-inner">
-      <div>
-        <a href="/" class="logo">Mind<span>stream</span></a>
-        <div class="tagline">Psychology · Neuroscience · Psychedelics</div>
-      </div>
-      <div class="last-updated" id="last-updated"></div>
-    </div>
-  </header>
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">Mind<span>stream</span></a>
+    <div class="subtitle">Your daily research digest — psychology, neuroscience, psychedelics & psychiatry</div>
+  </div>
+</header>
 
-  <div class="filters" id="filters"></div>
+<div class="date-nav" id="date-nav">
+  <h2 id="digest-date">Loading...</h2>
+  <div class="date-nav-btns">
+    <button id="btn-prev" onclick="navigate(-1)">← Previous</button>
+    <button id="btn-next" onclick="navigate(1)" disabled>Next →</button>
+  </div>
+</div>
 
-  <main id="main">
-    <div class="loading">
-      <div class="spinner"></div>
-      Fetching the latest research...
-    </div>
-  </main>
+<div class="field-bar" id="field-bar">
+  <label>Fields:</label>
+</div>
 
-  <footer>
-    Mindstream aggregates public RSS feeds from research journals, news outlets, and organizations.
-    No content is stored — all links go to the original source.
-  </footer>
+<main id="main">
+  <div class="loading"><div class="spinner"></div>Loading digest...</div>
+</main>
 
-  <script>
-    let allArticles = [];
-    let categories = [];
-    let activeFilter = null;
+<footer>
+  Mindstream curates research from journals, preprints, and science news daily.<br>
+  Papers and preprints are prioritized over headlines. All links go to original sources.
+</footer>
 
-    async function load(category) {
-      const main = document.getElementById('main');
-      const url = category ? `/api/articles?category=${encodeURIComponent(category)}` : '/api/articles';
+<script>
+  let digestDates = [];
+  let currentIdx = 0;
+  let userFields = [];
+  let allCategories = [];
 
-      try {
-        const res = await fetch(url);
-        const data = await res.json();
-        allArticles = data.articles;
-        categories = data.categories;
+  async function loadDigest(date) {
+    const main = document.getElementById('main');
+    const url = date ? `/api/digest?date=${date}` : '/api/digest';
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
 
-        renderFilters();
-        renderArticles(allArticles);
-
-        document.getElementById('last-updated').textContent =
-          `Updated ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-      } catch (e) {
-        main.innerHTML = '<div class="empty-state">Failed to load articles. Try refreshing.</div>';
-      }
-    }
-
-    function renderFilters() {
-      const container = document.getElementById('filters');
-      const btns = [
-        `<button class="filter-btn ${!activeFilter ? 'active' : ''}" onclick="setFilter(null)">All</button>`
-      ];
-      for (const cat of categories) {
-        btns.push(`<button class="filter-btn ${activeFilter === cat ? 'active' : ''}" onclick="setFilter('${cat}')">${cat}</button>`);
-      }
-      container.innerHTML = btns.join('');
-    }
-
-    function setFilter(cat) {
-      activeFilter = cat;
-      load(cat);
-    }
-
-    function renderArticles(articles) {
-      const main = document.getElementById('main');
-
-      if (!articles.length) {
-        main.innerHTML = '<div class="empty-state">No articles found.</div>';
+      if (!data.date) {
+        main.innerHTML = '<div class="empty">No digests yet. Generating first one...</div>';
+        // Trigger generation
+        await fetch('/api/digest/generate', { method: 'POST' });
+        setTimeout(() => loadDigest(), 2000);
         return;
       }
 
-      const html = articles.map(a => {
-        const date = a.pubDate ? formatDate(a.pubDate) : '';
-        const catClass = `cat-${a.category}`;
-        return `
+      digestDates = data.dates || [];
+      currentIdx = digestDates.indexOf(data.date);
+      userFields = data.fields || [];
+
+      renderDateNav(data.date);
+      renderFieldBar();
+      renderDigest(data.articles, data.date);
+    } catch (e) {
+      main.innerHTML = '<div class="empty">Failed to load. Try refreshing.</div>';
+    }
+  }
+
+  function renderDateNav(date) {
+    const d = new Date(date + 'T12:00:00Z');
+    const formatted = d.toLocaleDateString('en-US', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+    document.getElementById('digest-date').textContent = formatted;
+    document.getElementById('btn-prev').disabled = currentIdx >= digestDates.length - 1;
+    document.getElementById('btn-next').disabled = currentIdx <= 0;
+  }
+
+  function navigate(dir) {
+    const newIdx = currentIdx - dir;
+    if (newIdx >= 0 && newIdx < digestDates.length) {
+      currentIdx = newIdx;
+      loadDigest(digestDates[currentIdx]);
+    }
+  }
+
+  async function renderFieldBar() {
+    // Get all available categories
+    try {
+      const res = await fetch('/api/categories');
+      const data = await res.json();
+      allCategories = data.categories;
+    } catch { return; }
+
+    const bar = document.getElementById('field-bar');
+    bar.innerHTML = '<label>Fields:</label>';
+    for (const cat of allCategories) {
+      const active = userFields.includes(cat);
+      const btn = document.createElement('button');
+      btn.className = `field-toggle ${active ? 'active' : ''}`;
+      btn.textContent = cat;
+      btn.onclick = () => toggleField(cat);
+      bar.appendChild(btn);
+    }
+  }
+
+  async function toggleField(cat) {
+    if (userFields.includes(cat)) {
+      if (userFields.length <= 1) return; // keep at least one
+      userFields = userFields.filter(f => f !== cat);
+    } else {
+      userFields.push(cat);
+    }
+    await fetch('/api/prefs', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: userFields })
+    });
+    renderFieldBar();
+    loadDigest(digestDates[currentIdx]);
+  }
+
+  function renderDigest(articles, date) {
+    const main = document.getElementById('main');
+    if (!articles.length) {
+      main.innerHTML = '<div class="empty">No articles in this digest.</div>';
+      return;
+    }
+
+    // Filter by active fields
+    const filtered = articles.filter(a => userFields.includes(a.category));
+
+    // Group by category
+    const grouped = {};
+    for (const a of filtered) {
+      if (!grouped[a.category]) grouped[a.category] = [];
+      grouped[a.category].push(a);
+    }
+
+    let html = '';
+    for (const cat of userFields) {
+      const catArticles = grouped[cat];
+      if (!catArticles || !catArticles.length) continue;
+
+      html += `
+        <div class="category-section">
+          <div class="category-header">
+            <span class="category-dot dot-${cat}"></span>
+            ${esc(cat)}
+            <span style="font-weight:400;color:var(--text-3);font-size:0.85rem;margin-left:auto">${catArticles.length} items</span>
+          </div>
+      `;
+
+      for (const a of catArticles) {
+        const typeClass = `type-${a.type || 'news'}`;
+        const typeLabel = a.type === 'journal' ? '📄 Journal' : a.type === 'preprint' ? '📋 Preprint' : '📰 News';
+        const date = a.pub_date ? formatDate(a.pub_date) : '';
+        const paperLink = a.paper_link
+          ? `<a href="${esc(a.paper_link)}" target="_blank" rel="noopener">View Paper ↗</a>`
+          : '';
+
+        html += `
           <div class="article">
-            <div class="article-meta">
-              <div class="article-date">${date}</div>
-              <div class="article-source">${esc(a.source)}</div>
-              <div class="article-category ${catClass}">${esc(a.category)}</div>
-            </div>
-            <div class="article-body">
-              <div class="article-title"><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a></div>
-              ${a.snippet ? `<div class="article-snippet">${esc(a.snippet)}</div>` : ''}
+            <span class="article-type ${typeClass}">${typeLabel}</span>
+            <div class="article-title"><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a></div>
+            ${a.snippet ? `<div class="article-snippet">${esc(a.snippet)}</div>` : ''}
+            <div class="article-footer">
+              <span class="article-source">${esc(a.source)}</span>
+              <span>${date}</span>
+              ${a.doi ? `<span>DOI: ${esc(a.doi)}</span>` : ''}
+              ${paperLink}
             </div>
           </div>
         `;
-      }).join('');
-
-      main.innerHTML = `<div class="articles">${html}</div>`;
+      }
+      html += '</div>';
     }
 
-    function formatDate(str) {
-      try {
-        const d = new Date(str);
-        const now = new Date();
-        const diffH = (now - d) / 3600000;
-        if (diffH < 1) return `${Math.floor(diffH * 60)}m ago`;
-        if (diffH < 24) return `${Math.floor(diffH)}h ago`;
-        if (diffH < 48) return 'Yesterday';
-        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      } catch { return ''; }
-    }
+    main.innerHTML = html || '<div class="empty">No articles match your selected fields.</div>';
+  }
 
-    function esc(s) {
-      const el = document.createElement('span');
-      el.textContent = s || '';
-      return el.innerHTML;
-    }
+  function formatDate(str) {
+    try {
+      return new Date(str).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    } catch { return ''; }
+  }
 
-    // Auto-refresh every 15 min
-    load();
-    setInterval(() => load(activeFilter), 15 * 60 * 1000);
-  </script>
+  function esc(s) {
+    const el = document.createElement('span');
+    el.textContent = s || '';
+    return el.innerHTML;
+  }
+
+  loadDigest();
+</script>
 </body>
 </html>

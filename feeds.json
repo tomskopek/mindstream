@@ -1,26 +1,32 @@
 {
   "categories": {
     "Psychology": [
-      { "name": "PsyPost", "url": "https://www.psypost.org/feed" },
-      { "name": "Science Daily - Brain", "url": "https://www.sciencedaily.com/rss/mind_brain.xml" },
-      { "name": "Science Daily - Psychology", "url": "https://www.sciencedaily.com/rss/mind_brain/psychology.xml" }
+      { "name": "PsyPost", "url": "https://www.psypost.org/feed", "type": "news" },
+      { "name": "Science Daily - Brain", "url": "https://www.sciencedaily.com/rss/mind_brain.xml", "type": "news" },
+      { "name": "Science Daily - Psychology", "url": "https://www.sciencedaily.com/rss/mind_brain/psychology.xml", "type": "news" },
+      { "name": "APA - PsycNET", "url": "https://psycnet.apa.org/feeds/journals/amp", "type": "journal" }
     ],
     "Neuroscience": [
-      { "name": "Neuroscience News", "url": "https://neurosciencenews.com/feed/" },
-      { "name": "Science Daily - Neuroscience", "url": "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml" },
-      { "name": "Nature Neuroscience", "url": "https://www.nature.com/neuro.rss" },
-      { "name": "Brain Post", "url": "https://www.brainpost.co/feed" }
+      { "name": "Neuroscience News", "url": "https://neurosciencenews.com/feed/", "type": "news" },
+      { "name": "Science Daily - Neuroscience", "url": "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml", "type": "news" },
+      { "name": "Nature Neuroscience", "url": "https://www.nature.com/neuro.rss", "type": "journal" },
+      { "name": "Brain Post", "url": "https://www.brainpost.co/feed", "type": "news" },
+      { "name": "bioRxiv Neuroscience", "url": "https://connect.biorxiv.org/biorxiv_xml.php?subject=neuroscience", "type": "preprint" },
+      { "name": "PubMed Neuroscience", "url": "https://pubmed.ncbi.nlm.nih.gov/rss/search/1/?term=neuroscience&limit=15&utm_campaign=pubmed-2&fc=20220101000000", "type": "journal" }
     ],
     "Psychedelics": [
-      { "name": "MAPS", "url": "https://maps.org/feed/" },
-      { "name": "Psychedelic Science Review", "url": "https://psychedelicreview.com/feed/" },
-      { "name": "Chacruna", "url": "https://chacruna.net/feed/" },
-      { "name": "Lucid News", "url": "https://www.lucid.news/feed/" },
-      { "name": "Psychedelic Alpha", "url": "https://psychedelicalpha.com/feed" }
+      { "name": "MAPS", "url": "https://maps.org/feed/", "type": "news" },
+      { "name": "Psychedelic Science Review", "url": "https://psychedelicreview.com/feed/", "type": "news" },
+      { "name": "Chacruna", "url": "https://chacruna.net/feed/", "type": "news" },
+      { "name": "Lucid News", "url": "https://www.lucid.news/feed/", "type": "news" },
+      { "name": "Psychedelic Alpha", "url": "https://psychedelicalpha.com/feed", "type": "news" },
+      { "name": "PubMed Psychedelics", "url": "https://pubmed.ncbi.nlm.nih.gov/rss/search/1/?term=psilocybin+OR+psychedelic+therapy&limit=15", "type": "journal" }
     ],
     "Psychiatry": [
-      { "name": "Science Daily - Mental Health", "url": "https://www.sciencedaily.com/rss/mind_brain/mental_health.xml" },
-      { "name": "Mad In America", "url": "https://www.madinamerica.com/feed/" }
+      { "name": "Science Daily - Mental Health", "url": "https://www.sciencedaily.com/rss/mind_brain/mental_health.xml", "type": "news" },
+      { "name": "Mad In America", "url": "https://www.madinamerica.com/feed/", "type": "news" },
+      { "name": "JAMA Psychiatry", "url": "https://jamanetwork.com/rss/site_3/67.xml", "type": "journal" }
     ]
-  }
+  },
+  "userFields": ["Psychology", "Neuroscience", "Psychedelics", "Psychiatry"]
 }
