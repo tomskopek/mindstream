@@ -1,1 +1,3 @@
 node_modules/
+mindstream.db-shm
+mindstream.db-wal
